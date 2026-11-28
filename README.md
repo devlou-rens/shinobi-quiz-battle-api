@@ -174,7 +174,7 @@ These are development and testing accounts only. Do not use these credentials in
 | `npm run check` | Runs the automatic project check |
 
 
-## Automated tests
+## How to run the tests
 
 The project uses Jest for automated testing and Supertest for API endpoint testing.
 
@@ -190,7 +190,10 @@ npm test
 npm run test:coverage
 ```
 
-The coverage report shows how much of the source code is covered by the tests. Jest also generates a `coverage` folder containing the detailed report.
+The coverage command runs the complete test suite and prints line coverage. The project test target is at least 15 passing tests and 60% line coverage; Jest also writes a detailed report to the `coverage` folder.
+
+API tests are organized by route module in `tests/api/`; unit tests are in `tests/unit/`. The API tests use fresh test records and close their Sequelize connection after each file.
+Run `npm run check` to verify the project checks for tests (K) and CORS (L) as well.
 
 ### Test database
 

@@ -1,5 +1,6 @@
 const { GameSession } = require('../models');
 const playerRepository = require('../repositories/player.repository');
+const { badRequest, conflict, notFound } = require('../errors/app-error');
 
 async function joinSession(joinCode, userId, nickname, avatar) {
   const session = await GameSession.findOne({
@@ -7,9 +8,7 @@ async function joinSession(joinCode, userId, nickname, avatar) {
   });
 
   if (!session) {
-    const error = new Error('Session not found.');
-    error.status = 404;
-    throw error;
+    throw notFound('SESSION_NOT_FOUND', 'Session not found.');
   }
 
   // Check whether this account already has a seat.
@@ -33,24 +32,19 @@ async function joinSession(joinCode, userId, nickname, avatar) {
 
   // Validate the nickname when creating a new seat.
   if (typeof nickname !== 'string' || nickname.trim().length < 2) {
-    const error = new Error(
+    throw badRequest(
+      'INVALID_NICKNAME',
       'Nickname must be at least 2 characters long.'
     );
-    error.status = 400;
-    throw error;
   }
 
   // Only new players may join an open lobby.
   if (session.status === 'CLOSED') {
-    const error = new Error('This session has ended.');
-    error.status = 409;
-    throw error;
+    throw conflict('SESSION_CLOSED', 'This session has ended.');
   }
 
   if (session.status === 'RUNNING') {
-    const error = new Error('This session has already started.');
-    error.status = 409;
-    throw error;
+    throw conflict('SESSION_ALREADY_STARTED', 'This session has already started.');
   }
 
   // Let database constraint errors reach the global error handler.
@@ -79,9 +73,7 @@ async function getSessionPlayers(joinCode) {
   });
 
   if (!session) {
-    const error = new Error('Session not found.');
-    error.status = 404;
-    throw error;
+    throw notFound('SESSION_NOT_FOUND', 'Session not found.');
   }
 
   return playerRepository.findPlayersBySession(session.sessionId);
@@ -94,9 +86,7 @@ async function getLeaderboard(joinCode, limit = 10) {
   });
 
   if (!session) {
-    const error = new Error('Session not found.');
-    error.status = 404;
-    throw error;
+    throw notFound('SESSION_NOT_FOUND', 'Session not found.');
   }
 
   const players = await playerRepository.findLeaderboard(

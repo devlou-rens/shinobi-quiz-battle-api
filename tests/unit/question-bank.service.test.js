@@ -123,6 +123,7 @@ describe('question-bank service', () => {
       await expect(
         createQuestion(1, invalidData, 10)
       ).rejects.toMatchObject({
+        status: 400,
         code: 'VALIDATION_ERROR',
       });
 
@@ -141,6 +142,7 @@ describe('question-bank service', () => {
       await expect(
         createQuestion(1, invalidData, 10)
       ).rejects.toMatchObject({
+        status: 400,
         code: 'VALIDATION_ERROR',
       });
 

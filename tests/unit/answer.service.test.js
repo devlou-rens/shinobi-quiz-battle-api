@@ -20,6 +20,7 @@ jest.mock('../../src/services/game-timer.service', () =>
 const { pointsFor, submitAnswer } = require('../../src/services/answer.service');
 const { GameSession, sequelize, Answer } = require('../../src/models');
 const playerRepository = require('../../src/repositories/player.repository');
+const record = Answer.create;
 
 describe('answer submission security', () => {
   beforeEach(() => {
@@ -42,7 +43,7 @@ describe('answer submission security', () => {
     });
 
     expect(sequelize.transaction).not.toHaveBeenCalled();
-    expect(Answer.create).not.toHaveBeenCalled();
+    expect(record).not.toHaveBeenCalled();
   });
 });
 

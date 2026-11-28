@@ -30,6 +30,7 @@ describe('auth service - login', () => {
     ).rejects.toMatchObject({
       status: 401,
       code: 'INVALID_CREDENTIALS',
+      message: 'School ID or password is incorrect.',
     });
 
     expect(password.matches).toHaveBeenCalledWith(
@@ -49,6 +50,7 @@ describe('auth service - login', () => {
     ).rejects.toMatchObject({
       status: 401,
       code: 'INVALID_CREDENTIALS',
+      message: 'School ID or password is incorrect.',
     });
 
     expect(password.matches).toHaveBeenCalledWith(

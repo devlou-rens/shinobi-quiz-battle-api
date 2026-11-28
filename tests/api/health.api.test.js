@@ -1,5 +1,4 @@
-// HTTP tests with supertest: a real request goes through the whole app
-// (middleware, validator, controller, service, repository) to the TEST database.
+// HTTP tests use supertest for the health endpoint and app-wide CORS policy.
 const { app, request } = require('../setup/helpers');
 const { sequelize } = require('../../src/models');
 
@@ -9,19 +8,14 @@ test('GET /health answers 200 with the database up', async () => {
   const res = await request(app).get('/api/v1/health');
   expect(res.status).toBe(200);
   expect(res.body.database).toBe('up');
+  expect(res.body.status).toBe('ok');
 });
 
-test('an unknown address answers 404 in the error format', async () => {
-  const res = await request(app).get('/api/v1/nowhere');
+test('an unknown API address returns a structured 404 error', async () => {
+  const res = await request(app).get('/api/v1/not-a-route');
+
   expect(res.status).toBe(404);
-  expect(res.body.error).toEqual({ code: expect.any(String), message: expect.any(String) });
-});
-
-test('GET /results needs the Hub key', async () => {
-  expect((await request(app).get('/api/v1/results')).status).toBe(401);
-  const res = await request(app).get('/api/v1/results').set('X-Hub-Key', process.env.HUB_API_KEY);
-  expect(res.status).toBe(200);
-  expect(res.body.results[0].podium.length).toBeGreaterThanOrEqual(3);
+  expect(res.body.error.code).toBe('NOT_FOUND');
 });
 
 describe('CORS', () => {

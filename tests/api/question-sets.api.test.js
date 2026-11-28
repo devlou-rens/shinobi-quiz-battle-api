@@ -108,7 +108,7 @@ test('a question with two correct choices returns a structured 400 error', async
     .send(body);
 
   expect(res.status).toBe(400);
-  expect(res.body.error.code).toBe('VALIDATION_FAILED');
+  expect(res.body.error.code).toBe('VALIDATION_ERROR');
 });
 
 test('a question set in a new session cannot be edited', async () => {

@@ -64,7 +64,7 @@ test('duplicate school IDs return a structured 409 error', async () => {
   const first = await request(app).post('/api/v1/auth/register').send(account);
   const duplicate = await request(app)
     .post('/api/v1/auth/register')
-    .send({ ...account, email: `another-${account.email}` });
+    .send({ ...account, email: `duplicate-${account.school_id}@example.com` });
 
   expect(first.status).toBe(201);
   expect(duplicate.status).toBe(409);

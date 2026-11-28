@@ -19,7 +19,7 @@ function uniqueAccount() {
   return {
     school_id: schoolId,
     full_name: `Test Player ${schoolId}`,
-    email: `test-player-${schoolId}-${crypto.randomUUID()}@example.test`,
+    email: `test-player-${schoolId}-${crypto.randomUUID()}@example.com`,
     password: 'PlayerPass123',
   };
 }

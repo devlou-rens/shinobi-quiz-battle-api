@@ -102,11 +102,25 @@ One entry per milestone, written the week you did it. Newest at the bottom.
 ## M7 · The Test Report
 
 - **Dates worked:** November 29, 2026
-- **Goal:** Add per-module HTTP tests for the API, verify consistent error payloads, and document how to run the coverage suite.
-- **What I built:** Added Supertest files for authentication, game information, health/CORS, question sets, results, sessions, and users. Added fresh account, question-set, and session data to the test flows. Covered successful requests and representative 400, 401, 403, 404, and 409 responses, asserting `res.body.error.code`. Expanded the gameplay test through joining, fetching a question, submitting an answer, and reading the leaderboard. Kept the scoring boundary tests and explicitly verified that a refused unseated answer does not invoke the answer-recording function. Updated error responses in player/session flows to use the standard error envelope.
-- **Evidence:** Added the `How to run the tests` section to the README. The test suite and coverage command have not yet been run; results, coverage percentage, and pull request/merge evidence remain pending.
-- **Problem I hit:** A few player/session errors used plain status-only errors or returned an unstructured message, so their HTTP response did not include a reliable error code.
-- **How I solved it:** Changed those error paths to use the shared application error helpers and added API assertions for their status and error code. Tests now create their own records rather than depending on fixed generated database IDs.
-- **Decision I made and why:** Kept the HTTP tests on the real test database to cover middleware, routing, validation, controllers, services, and repositories together. Tests require the dedicated test database configured by Jest's global setup.
-- **Changes to my design set:** Added module-level API test coverage and documented the test commands and test-file organization. The requested test/coverage run and PR merge still need to be recorded after local verification.
-- **What I would explain to a classmate:** Unit tests isolate business rules, while API tests verify the complete request path and stable error contract. A coverage number is only meaningful after running the suite, so I should record the actual passing test count and line percentage rather than estimate them.
+- **Goal:** Add per-module HTTP tests for the API, verify consistent error responses, and measure the project's code coverage.
+
+- **What I built:** Added Supertest API test files for authentication, game information, health and CORS, question sets, results, sessions, and users. Added test data for account registration, question sets, and game sessions. Covered successful requests and representative 400, 401, 403, 404, and 409 error responses, including their error codes. Expanded the gameplay test to cover joining a session, fetching a question, submitting an answer, and viewing the leaderboard. Kept the scoring boundary tests and verified that an unseated user cannot submit an answer or create an answer record. Updated error responses in player and session flows to use the standard error format. Added README instructions for running tests and generating the coverage report. Also added a host-only `GET /question-sets` endpoint with pagination, sorting, and search so hosts can view and find their question sets.
+
+- **Evidence:**
+  - API test command: `npx jest tests/api --runInBand`
+  - API test result: **8 test suites passed, 43 tests passed, 0 failed.**
+  - Full coverage command: `npm run test:coverage`
+  - Full coverage result: **32 test suites passed, 179 tests passed, 0 failed.**
+  - Coverage: **89.85% statements, 69.26% branches, 91.27% functions, and 90.29% lines.**
+  - Generated HTML report: `coverage/lcov-report/index.html`
+  - Screenshot evidence: **S7.1 – Coverage report summary.**
+
+- **Problem I hit:** Some player and session error responses used plain status-only errors or unstructured messages, so their HTTP responses did not always include a consistent error code. I also needed to make sure automated tests would not affect my development database.
+
+- **How I solved it:** Updated the affected error paths to use the shared application error helpers and added API assertions for their HTTP status and error codes. Used the dedicated test database configured by Jest so the tests could run without modifying development data. Ran the API tests separately and then ran the complete coverage suite to verify the results.
+
+- **Decision I made and why:** Kept the HTTP tests on the test database because they need to check the complete request flow, including middleware, routes, validation, controllers, services, and repositories. Used Jest for unit tests and Supertest for API tests. I also recorded the actual coverage percentages instead of treating coverage as proof that every possible bug had been found.
+
+- **Changes to my design set:** Added module-level API test coverage, consistent error-response checks, and documentation for running the test and coverage commands. The test report now includes the actual passing test counts and coverage percentages.
+
+- **What I would explain to a classmate:** Unit tests check individual functions, while API tests check how the complete application responds to requests. Code coverage shows how much of the code was executed during testing, but high coverage does not guarantee that the application is bug-free. A separate test database is important because automated tests should not accidentally change or delete development data.

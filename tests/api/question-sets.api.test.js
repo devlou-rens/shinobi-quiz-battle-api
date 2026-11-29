@@ -42,6 +42,29 @@ test('a host can create and retrieve a question set with a fresh ID', async () =
   });
 });
 
+test('a host can list their question sets with pagination', async () => {
+  const hostToken = await bearer('24179712');
+  const created = await createQuestionSet(hostToken);
+
+  const res = await request(app)
+    .get('/api/v1/question-sets?page=1&limit=5&order=desc')
+    .set('Authorization', hostToken);
+
+  expect(res.status).toBe(200);
+  expect(res.body.data).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({
+        questionSetId: created.questionSetId,
+        title: created.title,
+      }),
+    ])
+  );
+  expect(res.body.meta).toMatchObject({
+    page: 1,
+    limit: 5,
+  });
+  expect(res.body.meta.total).toBeGreaterThanOrEqual(1);
+});
 test('creating a question set without required fields returns a coded 400', async () => {
   const hostToken = await bearer('24179712');
   const res = await request(app)

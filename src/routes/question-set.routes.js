@@ -7,6 +7,7 @@ const validate = require('../middlewares/validate');
 const uploadCover = require('../middlewares/upload-cover');
 
 const {
+  questionSetListRules,
   validateQuestionSetBody,
   validateCreateQuestionSet,
   validateQuestionSetId,
@@ -22,6 +23,14 @@ const router = Router();
 
 // Only hosts can manage question sets and their questions.
 router.use(requireUser('host'));
+
+// List question sets owned by the logged-in host.
+router.get(
+  '/',
+  questionSetListRules,
+  validate,
+  questionSetController.listQuestionSets
+);
 
 // List questions in a question set.
 router.get(

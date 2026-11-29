@@ -1,4 +1,4 @@
-# API reference: Shinobi Quiz Battle API 1.6.1
+# API reference: Shinobi Quiz Battle API 1.6.2
 
 Generated from `src/docs/openapi.yaml` by `npm run docs:api`. Base URL: `/api/v1`. Try every endpoint in Swagger UI at `/api/v1/docs/`.
 
@@ -54,6 +54,7 @@ Every error answers `{ "error": { "code": "...", "message": "..." } }`. "Login" 
 
 | Method | Path | What it does | Needs | Answers |
 |---|---|---|---|---|
+| GET | `/question-sets` | List question sets owned by the logged-in host | login | 200, 400, 401, 403 |
 | POST | `/question-sets` | Create a new question set | login | 201, 400, 401, 403 |
 | GET | `/question-sets/{id}` | Get one question set | login | 200, 400, 401, 403, 404 |
 | PATCH | `/question-sets/{id}` | Update a question set | login | 200, 400, 401, 403, 404 |

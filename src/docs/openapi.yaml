@@ -3,7 +3,7 @@ openapi: 3.0.3
 
 info:
   title: Shinobi Quiz Battle API
-  version: 1.6.1
+  version: 1.6.2
   description: >
     Shinobi Quiz Battle is a responsive multiplayer educational quiz game
     where students answer questions, collect Chakra, and compete for the
@@ -976,6 +976,76 @@ paths:
           $ref: "#/components/responses/NotFound"
 
   /question-sets:
+    get:
+      tags:
+        - Question Sets
+      summary: List question sets owned by the logged-in host
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 10
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - title
+              - subject
+              - questionSetId
+            default: questionSetId
+        - name: order
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: asc
+        - name: search
+          in: query
+          required: false
+          description: Search question set titles and subjects
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Question sets belonging to the logged-in host
+          content:
+            application/json:
+              example:
+                data:
+                  - questionSetId: 1
+                    hostId: 1
+                    title: Naruto General Knowledge
+                    subject: Anime
+                    coverImage: null
+                meta:
+                  page: 1
+                  limit: 10
+                  total: 1
+                  pages: 1
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
     post:
       tags:
         - Question Sets
